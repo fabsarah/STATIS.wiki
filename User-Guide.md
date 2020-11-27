@@ -37,4 +37,15 @@ A good first step is to look at the **similarity matrix**. The similarity matrix
 
 `title('Similarity Matrix')`
 
-If you have a wall of yellow, your participants/timepoints/etc. are Very Similar, Indeed.
+If you have a wall of yellow, your participants/timepoints/etc. are Very Similar, Indeed. Which isn't necessarily a bad thing! If you're checking a dataset for inconsistencies/outliers and your similarity matrix is very sunny, it's good news.
+
+The next check is plotting the **centroids**. The centroids are the weighted grand mean of your original row-and-column data (dimensions one and two of your original 3-D array). If your input array was region*region, the centroid plot will show you the centroid for each region. For this, we'll be using the function `Splus_plot`, which takes as input your results variable, a cell array of labels, and a title (I've been very original and labelled this one 'Centroid Plot'):
+
+`Splus_plot(result, labels, 'Centroid Plot')`
+
+Still to detail: 
+what this plot means
+how to see more components
+Glitter plot
+Euclidean distance
+Glossary of results pieces
