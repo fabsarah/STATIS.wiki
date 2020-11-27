@@ -24,11 +24,17 @@ If the code has run, you should see a "result" structure array full of delicious
 A good first step is to look at the **similarity matrix**. The similarity matrix (result.C) is a matrix that shows how similar your data is along the third dimension (in the example case, our third dimension is participants, but it could be timepoints, regions, etc.). The similarity matrix is on a scale from 0 (extremely dissimilar) to 1 (identical), and can be plotted like a correlation matrix:
 
 `figure`
+
 `imagesc(result.C)`
+
 `caxis([0 1])`
+
 `colorbar`
+
 `ylabel('Participants')`
+
 `xlabel('Participants')`
+
 `title('Similarity Matrix')`
 
 If you have a wall of yellow, your participants/timepoints/etc. are Very Similar, Indeed.
