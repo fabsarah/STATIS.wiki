@@ -9,6 +9,6 @@ STATIS is a generalization of PCA that allows us to analyze multiple sets of obs
 
 In neuroimaging data, STATIS can be used to quantify individual differences between adjacency matrices (which can be calculated using whichever measure most appropriate to your data. The examples in this tutorial generated using between-brain region Pearson correlations). Each adjacency matrix (A) is decomposed, returning a between-participant similarity matrix (B) that describes how similar a participant’s input matrix is to each other participant. A consensus matrix of centroids (C) is then constructed and describes the weighted grand mean of each input variable. Each participant’s distance from this grand mean point can be calculated, enabling the description of each participant’s deviation from the group consensus using Euclidean distance (D).
 
-![Visualization of the STATIS workflow![(https://drive.google.com/file/d/1ShRJLbexsijg_u0Fb2ljW0ejm5q7TiTH/view?usp=sharing)]
+![](https://drive.google.com/file/d/1ShRJLbexsijg_u0Fb2ljW0ejm5q7TiTH/view?usp=sharing)
 
 # How do I run it?
