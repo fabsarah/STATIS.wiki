@@ -25,10 +25,15 @@ A good first step is to look at the **similarity matrix**. The similarity matrix
 
 `figure
 imagesc(result.C)
+
 caxis([0 1])
+
 colorbar
+
 ylabel('Participants')
+
 xlabel('Participants')
+
 title('Similarity Matrix')`
 
 If you have a wall of yellow, your participants/timepoints/etc. are Very Similar, Indeed.
