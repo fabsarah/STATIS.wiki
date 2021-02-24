@@ -18,7 +18,7 @@ To run STATIS, you need a 3-D array of 2-D adjacency matrices. The example above
 
 If this runs, great! See you in the next section. If you're getting a weird array sizing error and are on Matlab 2015 or older, don't panic. There's a dimensionality thing we'll need to do on our own. Go to the `get_sk.m` function and scroll down to the for loop that begins on line 10. We're going to add two new lines. The original code is here:
 
-![](file:///var/folders/q_/1sdrmg1x7gb1q0pcn_pdc1kh0000gn/T/TemporaryItems/NSIRD_screencaptureui_by3Fzf/Screen%20Shot%202021-02-24%20at%201.40.42%20PM.png)
+![](https://github.com/fabsarah/STATIS/blob/main/Old_Code.png)
 
 We're going to add new lines after we define the arguments for `rowm` and `colm`. After you define `rowm`, add the following: 
 `rowm = repmat(rowm,1,nobs);`
@@ -26,7 +26,7 @@ After you define `colm`, repeat, but for `colm`:
 `rowm = repmat(rowm,1,nobs);`
 
 Your final code should look something like this:
-![](file:///var/folders/q_/1sdrmg1x7gb1q0pcn_pdc1kh0000gn/T/TemporaryItems/NSIRD_screencaptureui_A6MycT/Screen%20Shot%202021-02-24%20at%201.43.53%20PM.png) 
+![](https://github.com/fabsarah/STATIS/blob/main/New_Code.png)
 
 Save it, and go back to `result = distatis2(D_control1);`
 
@@ -51,13 +51,59 @@ A good first step is to look at the **similarity matrix**. The similarity matrix
 
 If you have a wall of yellow, your participants/timepoints/etc. are Very Similar, Indeed. Which isn't necessarily a bad thing! If you're checking a dataset for inconsistencies/outliers and your similarity matrix is very sunny, it's good news.
 
+![](https://lh6.googleusercontent.com/OXLTpUHbNyjTuJVkKR4E3jPVTBiSXAbgg-mDyHSE6Pl8F5HOpwo9407ilmKChEtqGWsiXOGd5RBBnfz_UxyqD2jq_s09YH9JXztp34skqg27EpoJbKpfZ2TdcNk53zikEhpMDbWO)
+
 The next check is plotting the **centroids**. The centroids are the weighted grand mean of your original row-and-column data (dimensions one and two of your original 3-D array). If your input array was region*region, the centroid plot will show you the centroid for each region. For this, we'll be using the function `Splus_plot`, which takes as input your results variable, a cell array of labels, and a title (I've been very original and labelled this one 'Centroid Plot'):
 
 `Splus_plot(result, labels, 'Centroid Plot')`
 
-Still to detail: 
-what this plot means
-how to see more components
-Glitter plot
-Euclidean distance
+![](https://lh3.googleusercontent.com/n0NR1hNobMjFTBfSuq_MdLojxH0gBbWf1_r38qbesT6LdC6QARLqpcyMM0MNuRm7vsswCDck4ldXDcUn3TeRHpFJhDWD6mXer1T3rS53P4DHXTXUqAyHbPqhU3iKVJ4plGFYdIzi)
+
+This plot is showing the distribution of your **original input variables**. Here, I had brain region functional connectivity matrices, so my centroids are brain regions. This plot is showing the **weighted grand mean** of these variables. As many centroid columns exist as your smallest dimension of data, and we can decide how many of these components to use manually. This plotting function will default to giving you the first two, but it can be changed by going into the `Splus_plot` code and changing the values to display the components you want to see:
+
+![](https://github.com/fabsarah/STATIS/blob/main/Splus_mods.png)
+
+The eigenvalues (component scores) for your centroids are in the results variable under `result.compromise.eigen`. The second column are the values. 
+
+# Individual Differences
+Now that you have the centroids plotted, it's time to add the individuals back in. A fun (according to me) way to show the utter chaos of individual variability is with the `glitter_plot` function. Running:
+
+`glitter_plot(result, labels,'p','Glitter Plot')`
+
+will get you something that looks like this:
+
+![](https://github.com/fabsarah/STATIS/blob/main/glitter_plot.m)
+  
+What this shows is your participants' distance from the centroids. As amazing and beautiful as this is, it's a bit messy, so why don't we get the Euclidean distance of each participant from each centroid and plot it in a way that makes a little more sense. You can extract these from the results file's F matrix like so:
+
+`part = result.plotting.npart;% # of participants`
+`obs = result.plotting.nobs;% # of observations`
+`euclid_matrix = nan(obs,part);% pre-allocating the matrix`
+
+`for p = 1:part %participant`
+        `for i = 1:length(result.F)%pieces`
+            `x = [result.F(i,1),result.F(i,2)];`
+            `y = [result.plotting.RF(i,1,p),result.plotting.RF(i,2,p)];`
+            `z = pdist([x; y],'euclidean');`
+            `euclid_matrix(i,p) = z;`
+        `end`
+`end`
+
+`clear x y z i r testvec p`
+
+Change the column index for F to see different groups of components like we discussed above. From here, you can plot the Euclidean distances:
+`figure`
+`imagesc(euclid_matrix)`
+`colormap(flipud(parula))% Flip the order to have lower numbers showing warmer colours`
+`colorbar`
+`yticks(1:obs)`
+`yticklabels(source_labs)% sub in your own labels here`
+`xticks(1:part)`
+`xlabel('Participant')`
+`title('Euclidian Distance','FontSize',16)`
+
+Which will get you something like this:
+![](https://github.com/fabsarah/STATIS/blob/main/Euclidean%20Distance.png)
+
+Still to do: 
 Glossary of results pieces
