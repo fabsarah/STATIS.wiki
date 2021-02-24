@@ -72,7 +72,7 @@ Now that you have the centroids plotted, it's time to add the individuals back i
 
 will get you something that looks like this:
 
-![](https://github.com/fabsarah/STATIS/blob/main/glitter_plot.m)
+![](https://github.com/fabsarah/STATIS/blob/main/Glitter%20Plot.png)
   
 What this shows is your participants' distance from the centroids. As amazing and beautiful as this is, it's a bit messy, so why don't we get the Euclidean distance of each participant from each centroid and plot it in a way that makes a little more sense. You can extract these from the results file's F matrix like so:
 
