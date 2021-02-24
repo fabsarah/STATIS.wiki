@@ -1,4 +1,4 @@
-**[Introduction](https://github.com/fabsarah/STATIS/wiki/User-Guide#what-is-statis)**
+**[Introduction](https://github.com/fabsarah/STATIS/wiki/User-Guide)**
 
 **[What is STATIS?](https://github.com/fabsarah/STATIS/wiki/User-Guide#what-is-statis)**
 
