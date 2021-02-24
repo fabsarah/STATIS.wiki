@@ -59,7 +59,7 @@ The next check is plotting the **centroids**. The centroids are the weighted gra
 
 ![](https://lh3.googleusercontent.com/n0NR1hNobMjFTBfSuq_MdLojxH0gBbWf1_r38qbesT6LdC6QARLqpcyMM0MNuRm7vsswCDck4ldXDcUn3TeRHpFJhDWD6mXer1T3rS53P4DHXTXUqAyHbPqhU3iKVJ4plGFYdIzi)
 
-This plot is showing the distribution of your **original input variables**. Here, I had brain region functional connectivity matrices, so my centroids are brain regions. This plot is showing the **weighted grand mean** of these variables. As many centroid columns exist as degrees of freedom, and we can decide how many of these components to use manually. This plotting function will default to giving you the first two, but it can be changed by going into the `Splus_plot` code and changing the values to display the components you want to see:
+This plot is showing the distribution of your **original input variables**. Here, I had brain region functional connectivity matrices, so my centroids are brain regions. This plot is showing the **weighted grand mean** of these variables. As many centroid columns exist as participants (or whatever is in your third dimension of input data), and we can decide how many of these components to use manually. This plotting function will default to giving you the first two, but it can be changed by going into the `Splus_plot` code and changing the values to display the components you want to see:
 
 ![](https://github.com/fabsarah/STATIS/blob/main/Splus_mods.png)
 
