@@ -16,7 +16,19 @@ To run STATIS, you need a 3-D array of 2-D adjacency matrices. The example above
 
 `result = distatis2(D_control1);`
 
-If this runs, great! See you in the next section. If you're getting a weird array sizing error and are on Matlab 2015 or older, don't panic. There's a dimensionality thing we'll need to do on our own. Stay tuned. 
+If this runs, great! See you in the next section. If you're getting a weird array sizing error and are on Matlab 2015 or older, don't panic. There's a dimensionality thing we'll need to do on our own. Go to the `get_sk.m` function and scroll down to the for loop that begins on line 10. We're going to add two new lines. The original code is here:
+
+![](file:///var/folders/q_/1sdrmg1x7gb1q0pcn_pdc1kh0000gn/T/TemporaryItems/NSIRD_screencaptureui_by3Fzf/Screen%20Shot%202021-02-24%20at%201.40.42%20PM.png)
+
+We're going to add new lines after we define the arguments for `rowm` and `colm`. After you define `rowm`, add the following: 
+`rowm = repmat(rowm,1,nobs);`
+After you define `colm`, repeat, but for `colm`:
+`rowm = repmat(rowm,1,nobs);`
+
+Your final code should look something like this:
+![](file:///var/folders/q_/1sdrmg1x7gb1q0pcn_pdc1kh0000gn/T/TemporaryItems/NSIRD_screencaptureui_A6MycT/Screen%20Shot%202021-02-24%20at%201.43.53%20PM.png) 
+
+Save it, and go back to `result = distatis2(D_control1);`
 
 # What do these results mean?
 If the code has run, you should see a "result" structure array full of delicious, delicious results. There are a lot of things in here, and we'll go through some useful checks before getting to a glossary. 
