@@ -77,29 +77,46 @@ will get you something that looks like this:
 What this shows is your participants' distance from the centroids. As amazing and beautiful as this is, it's a bit messy, so why don't we get the Euclidean distance of each participant from each centroid and plot it in a way that makes a little more sense. You can extract these from the results file's F matrix like so:
 
 `part = result.plotting.npart;% # of participants`
+
 `obs = result.plotting.nobs;% # of observations`
+
 `euclid_matrix = nan(obs,part);% pre-allocating the matrix`
 
 `for p = 1:part %participant`
+
         `for i = 1:length(result.F)%pieces`
+
             `x = [result.F(i,1),result.F(i,2)];`
+
             `y = [result.plotting.RF(i,1,p),result.plotting.RF(i,2,p)];`
+
             `z = pdist([x; y],'euclidean');`
+
             `euclid_matrix(i,p) = z;`
+
         `end`
+
 `end`
 
 `clear x y z i r testvec p`
 
 Change the column index for F to see different groups of components like we discussed above. From here, you can plot the Euclidean distances:
 `figure`
+
 `imagesc(euclid_matrix)`
+
 `colormap(flipud(parula))% Flip the order to have lower numbers showing warmer colours`
+
 `colorbar`
+
 `yticks(1:obs)`
+
 `yticklabels(source_labs)% sub in your own labels here`
+
 `xticks(1:part)`
+
 `xlabel('Participant')`
+
 `title('Euclidian Distance','FontSize',16)`
 
 Which will get you something like this:
