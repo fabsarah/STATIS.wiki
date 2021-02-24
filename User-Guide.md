@@ -84,17 +84,17 @@ What this shows is your participants' distance from the centroids. As amazing an
 
 `for p = 1:part %participant`
 
-        `for i = 1:length(result.F)%pieces`
+        for i = 1:length(result.F)%pieces
 
-            `x = [result.F(i,1),result.F(i,2)];`
+            x = [result.F(i,1),result.F(i,2)];
 
-            `y = [result.plotting.RF(i,1,p),result.plotting.RF(i,2,p)];`
+            y = [result.plotting.RF(i,1,p),result.plotting.RF(i,2,p)];
 
-            `z = pdist([x; y],'euclidean');`
+            z = pdist([x; y],'euclidean');
 
-            `euclid_matrix(i,p) = z;`
+            euclid_matrix(i,p) = z;
 
-        `end`
+        end
 
 `end`
 
