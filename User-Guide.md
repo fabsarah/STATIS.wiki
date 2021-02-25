@@ -53,9 +53,9 @@ If you have a wall of yellow, your participants/timepoints/etc. are Very Similar
 
 ![](https://lh6.googleusercontent.com/OXLTpUHbNyjTuJVkKR4E3jPVTBiSXAbgg-mDyHSE6Pl8F5HOpwo9407ilmKChEtqGWsiXOGd5RBBnfz_UxyqD2jq_s09YH9JXztp34skqg27EpoJbKpfZ2TdcNk53zikEhpMDbWO)
 
-The next check is plotting the **centroids**. The centroids are the weighted grand mean of your original row-and-column data (dimensions one and two of your original 3-D array). If your input array was region*region, the centroid plot will show you the centroid for each region. For this, we'll be using the function `Splus_plot`, which takes as input your results variable, a cell array of labels, and a title (I've been very original and labelled this one 'Centroid Plot'):
+The next check is plotting the **centroids**. The centroids are the weighted grand mean of your original row-and-column data (dimensions one and two of your original 3-D array). If your input array was region*region, the centroid plot will show you the centroid for each region. For this, we'll be using the function `Splus_plot`, which takes as input your results variable, a cell array of labels, and a title (I've been very original and labelled this one 'Source Centroids'):
 
-`Splus_plot(result, labels, 'Centroid Plot')`
+`Splus_plot(result, labels, 'Source Centroids (Colour by Region')`
 
 ![](https://lh3.googleusercontent.com/n0NR1hNobMjFTBfSuq_MdLojxH0gBbWf1_r38qbesT6LdC6QARLqpcyMM0MNuRm7vsswCDck4ldXDcUn3TeRHpFJhDWD6mXer1T3rS53P4DHXTXUqAyHbPqhU3iKVJ4plGFYdIzi)
 
