@@ -12,7 +12,7 @@ In neuroimaging data, STATIS can be used to quantify individual differences betw
 ![](https://github.com/fabsarah/STATIS/blob/main/STATIS%20Figure.png)
 
 # How do I run it?
-To run STATIS, you need a 3-D array of 2-D adjacency matrices. The example above is done using EEG function connectivity matrices (each individual matrix was one participant's static region-by-region correlations, concatenated across the third dimension. For more on transforming matrices, see [here](https://www.mathworks.com/help/matlab/math/multidimensional-arrays.html)), but as long as it's a square, symmetrical matrix with 1s or 0s along the diagonal, we're good to go (so correlation, similarity, or dissimilarity...no covariance allowed. Yet.). You call the STATIS function using this 3-D array as the only argument:
+To run STATIS, you need a 3-D array of 2-D adjacency matrices. The example above is done using EEG functional connectivity matrices (each individual matrix was one participant's static region-by-region correlations, concatenated across the third dimension. For more on transforming matrices, see [here](https://www.mathworks.com/help/matlab/math/multidimensional-arrays.html)), but as long as it's a square, symmetrical matrix with 1s or 0s along the diagonal, we're good to go (so correlation, similarity, or dissimilarity...no covariance allowed. Yet.). You call the STATIS function using this 3-D array as the only argument:
 
 `result = distatis2(D_control1);`
 
