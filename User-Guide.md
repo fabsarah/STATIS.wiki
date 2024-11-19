@@ -101,6 +101,7 @@ What this shows is your participants' distance from the centroids. As amazing an
 `clear x y z i r testvec p`
 
 Change the column index for F to see different groups of components like we discussed above. From here, you can plot the Euclidean distances:
+
 `figure`
 
 `imagesc(euclid_matrix)`
@@ -117,10 +118,15 @@ Change the column index for F to see different groups of components like we disc
 
 `xlabel('Participant')`
 
+`set(gcf,'Color','w')`
+
+`set(gca,'FontSize',14)`
+
 `title('Euclidian Distance','FontSize',16)`
 
 Which will get you something like this:
-![](https://github.com/fabsarah/STATIS/blob/main/Euclidean%20Distance.png)
+
+![Screenshot 2024-11-19 at 2 30 14 PM](https://github.com/user-attachments/assets/bb3164d7-f08f-4892-a682-bf393c42089e)
 
 Still to do: 
 Glossary of results pieces
