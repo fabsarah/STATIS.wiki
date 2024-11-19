@@ -51,13 +51,13 @@ A good first step is to look at the **similarity matrix**. The similarity matrix
 
 If you have a wall of yellow, your participants/timepoints/etc. are Very Similar, Indeed. Which isn't necessarily a bad thing! If you're checking a dataset for inconsistencies/outliers and your similarity matrix is very sunny, it's good news.
 
-![](https://lh6.googleusercontent.com/OXLTpUHbNyjTuJVkKR4E3jPVTBiSXAbgg-mDyHSE6Pl8F5HOpwo9407ilmKChEtqGWsiXOGd5RBBnfz_UxyqD2jq_s09YH9JXztp34skqg27EpoJbKpfZ2TdcNk53zikEhpMDbWO)
+![Screenshot 2024-11-19 at 2 10 06 PM](https://github.com/user-attachments/assets/e8b98e85-068e-46c5-9e1b-5227e3d4a46d)
 
 The next check is plotting the **centroids**. The centroids are the weighted grand mean of your original row-and-column data (dimensions one and two of your original 3-D array). If your input array was region*region, the centroid plot will show you the centroid for each region. For this, we'll be using the function `Splus_plot`, which takes as input your results variable, a cell array of labels, and a title (I've been very original and labelled this one 'Source Centroids'):
 
 `Splus_plot(result, labels, 'Source Centroids (Colour by Region)')`
 
-![](https://lh3.googleusercontent.com/n0NR1hNobMjFTBfSuq_MdLojxH0gBbWf1_r38qbesT6LdC6QARLqpcyMM0MNuRm7vsswCDck4ldXDcUn3TeRHpFJhDWD6mXer1T3rS53P4DHXTXUqAyHbPqhU3iKVJ4plGFYdIzi)
+![Screenshot 2024-11-19 at 2 15 30 PM](https://github.com/user-attachments/assets/8f9c9eff-f3da-4e9e-ac91-d73b74bcbfd9)
 
 This plot is showing the distribution of your **original input variables**. Here, I had brain region functional connectivity matrices, so my centroids are brain regions. This plot is showing the **weighted grand mean** of these variables. As many centroid columns exist as participants (or whatever is in your third dimension of input data), and we can decide how many of these components to use manually. This plotting function will default to giving you the first two, but it can be changed by going into the `Splus_plot` code and changing the values to display the components you want to see:
 
