@@ -2,8 +2,7 @@ Welcome to the STATIS wiki! This document will walk you through the basics of ST
 
 ***
 
-**Software Requirements:** the STATIS functions from this very GitHub page, [the pls toolbox]
-(https://github.com/McIntosh-Lab/PLS), and Matlab. If you're on the 2015 version of Matlab, you'll get to make some _fun_ edits to the function code.
+**Software Requirements:** the STATIS functions from this very GitHub page, [the pls toolbox](https://github.com/McIntosh-Lab/PLS), and Matlab. If you're on the 2015 version of Matlab, you'll get to make some _fun_ edits to the function code.
 
 # What is STATIS
 STATIS is a generalization of PCA that allows us to analyze multiple sets of observations on the same data. It is particularly useful when dealing with subjective ratings, and a thorough and delightful background and tutorial can be found [here](https://www.researchgate.net/profile/Dominique-Valentin/publication/239547120_The_STATIS_Method/links/54a979900cf2eecc56e6c3f0/The-STATIS-Method.pdf).
