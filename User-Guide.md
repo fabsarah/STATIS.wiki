@@ -128,5 +128,25 @@ Which will get you something like this:
 
 ![Screenshot 2024-11-19 at 2 30 14 PM](https://github.com/user-attachments/assets/bb3164d7-f08f-4892-a682-bf393c42089e)
 
-Still to do: 
-Glossary of results pieces
+# Glossary of results array
+The STATIS function compiles all its results into a structure array. Here's what all the bits and pieces mean!
+1. **plotting**: this is YET ANOTHER structure array that contains information useful for the plotting functions in STATIS. Plotting contains:
+
+     a) **npart**: this is the number of matrices you have (the length of the third dimension in the input array)
+
+     b) **nobs**: this is the dimensions of each square input matrix
+
+     c) **RF**: this is the original input matrix weighted by the projection matrix
+2. **SK**: this is the double-centred version of our input matrix
+3. **C**: this is the graph/metrix-level similarity matrix for our data. It describes how similar each 2-D matrix is along the third dimension. In this example, this is participant-wise similarity.
+4. **compromise**: Surprise! It's another structure array! Compromise contains:
+
+    a) **cmat**: this is the "compromise" matrix: the normalized input matrix weighted by the eigen decomposition of our similarity matrix C
+
+    b) **eigen**: a cell array where the first cell are the column scores for C, and the second column are the singular values. You can plot the second column as a scree/elbow plot and use it to determine how many components to interpret like PCA/SVD
+
+    c) **eigenvec**: the column scores for the compromise matrix
+
+    d) **eigenval**: the eigenvalues for the compromise matrix
+5. **F**: F is the centroid values that we use in the centroid plot
+6. **RProj**: this is the projection matrix, a matrix of weights that we "project" our input matrix through
