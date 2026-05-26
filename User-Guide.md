@@ -68,7 +68,7 @@ The eigenvalues (component scores) for your centroids are in the results variabl
 # Individual Differences
 Now that you have the centroids plotted, it's time to add the individuals back in. A fun (according to me) way to show the utter chaos of individual variability is with the `glitter_plot` function. Running:
 
-`glitter_plot(result, [1 2] labels,'p','Glitter Plot')`
+`glitter_plot(result, [1 2], labels,'p','Glitter Plot')`
 
 will get you something that looks like this:
 
