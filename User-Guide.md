@@ -9,7 +9,7 @@ STATIS is a generalization of PCA that allows us to analyze multiple sets of obs
 
 In neuroimaging data, STATIS can be used to quantify individual differences between adjacency matrices (which can be calculated using whichever measure most appropriate to your data. The examples in this tutorial were generated using between-brain region Pearson correlations). Each adjacency matrix (A) is decomposed, returning a between-participant similarity matrix (B) that describes how similar a participant’s input matrix is to each other participant. A consensus matrix of centroids (C) is then constructed and describes the weighted grand mean of each input variable. Each participant’s distance from this grand mean point can be calculated, enabling the description of each participant’s deviation from the group consensus using Euclidean distance.
 
-![](https://github.com/fabsarah/STATIS/blob/main/STATIS%20Figure.png)
+![](https://github.com/fabsarah/STATIS/blob/main/SBetter%20STATIS%20Figure.png)
 
 # How do I run it?
 To run STATIS, you need a 3-D array of 2-D adjacency matrices. The example above is done using EEG functional connectivity matrices (each individual matrix was one participant's static region-by-region correlations, concatenated across the third dimension. For more on transforming matrices, see [here](https://www.mathworks.com/help/matlab/math/multidimensional-arrays.html)), but as long as it's a square, symmetrical matrix with 1s or 0s along the diagonal, we're good to go (so correlation, similarity, or dissimilarity...no covariance allowed. Yet.). You call the STATIS function using this 3-D array as the only argument:
